@@ -70,10 +70,10 @@ flutter:
     - assets/icons/settings/
     - assets/images/
 
-  flutter_gen:
+flutter_gen:
   output: lib/core/assets/
   intergrations:
-  flutter_svg: true\
+  flutter_svg: true
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

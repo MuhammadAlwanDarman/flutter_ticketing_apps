@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_ticketing_apps/core/constants/colors.dart';
 import 'package:flutter_ticketing_apps/gen/ui/auth/splash_screen.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 void main() {
   runApp(const MyApp());
@@ -29,7 +31,21 @@ class MyApp extends StatelessWidget {
         //
         // This works for code too, not just values: Most code changes can be
         // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: .fromSeed(seedColor: AppColors.primary),
+        dialogTheme: DialogThemeData(elevation: 0,),
+        textTheme: GoogleFonts.comicNeueTextTheme(Theme.of(context).textTheme),
+
+        appBarTheme: AppBarTheme(
+          color: Colors.white,
+          elevation: 0,
+          titleTextStyle: GoogleFonts.comicNeue(
+            color: AppColors.primary,
+            fontSize: 18,
+            fontWeight: FontWeight.w500
+          ),
+          iconTheme: IconThemeData(color: AppColors.black),
+          centerTitle: true,
+        )
       ),
       home: const SplashScreen(),
     );

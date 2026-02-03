@@ -1,15 +1,68 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_ticketing_apps/core/components/button.dart';
+import 'package:flutter_ticketing_apps/core/components/custom_text_field.dart';
+import 'package:flutter_ticketing_apps/core/components/spaces.dart';
+import 'package:flutter_ticketing_apps/core/constants/colors.dart';
+import 'package:flutter_ticketing_apps/gen/assets.gen.dart';
 
-class MyWidget extends StatelessWidget {
-  const MyWidget({super.key});
+class LoginScreen extends StatelessWidget {
+  const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final emailController = TextEditingController();
+    final passwordController = TextEditingController();
+
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Login'),
+      backgroundColor: AppColors.primary,
+      body: Stack(
+        children: [
+          //bagian 1
+          SizedBox(
+            height: 200,
+            child: Center(child: Assets.images.logoWhite.image(height: 55)),
+          ),
+
+          //bagian 2
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: SingleChildScrollView(
+              child: ClipRRect(
+                borderRadius: BorderRadiusGeometry.vertical(
+                  top: Radius.circular(20),
+                ),
+                child: ColoredBox(
+                  color: AppColors.buttonCancel,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CustomTextField(
+                          label: 'Email',
+                          controller: emailController,
+                          isOutlineBorder: false,
+                        ),
+                        SpaceHeight(36),
+                        CustomTextField(
+                          controller: passwordController,
+                          label: 'Password',
+                          isOutlineBorder: false,
+                        ),
+                        SpaceHeight(36),
+                        Button.filled(onPressed: () {}, label: 'Login'),
+                        SpaceHeight(120),
+                        Center(child: Assets.images.logo.image(height: 40)),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
-      body: Container(),
     );
   }
 }
