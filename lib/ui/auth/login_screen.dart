@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_ticketing_apps/core/assets/assets.gen.dart';
 import 'package:flutter_ticketing_apps/core/components/button.dart';
 import 'package:flutter_ticketing_apps/core/components/custom_text_field.dart';
 import 'package:flutter_ticketing_apps/core/components/spaces.dart';
 import 'package:flutter_ticketing_apps/core/constants/colors.dart';
-import 'package:flutter_ticketing_apps/gen/assets.gen.dart';
+import 'package:flutter_ticketing_apps/core/extensions/build_context_ext.dart';
+import 'package:flutter_ticketing_apps/ui/home/main_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -35,7 +37,10 @@ class LoginScreen extends StatelessWidget {
                 child: ColoredBox(
                   color: AppColors.buttonCancel,
                   child: Padding(
-                    padding: const EdgeInsets.all(8.0),
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 44,
+                      horizontal: 28,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -51,9 +56,13 @@ class LoginScreen extends StatelessWidget {
                           isOutlineBorder: false,
                         ),
                         SpaceHeight(36),
-                        Button.filled(onPressed: () {}, label: 'Login'),
+                        Button.filled(
+                          onPressed: () {
+                            context.pushReplacement(MainScreen());
+                          }, label: 'Login'),
+                        
                         SpaceHeight(120),
-                        Center(child: Assets.images.logo.image(height: 40)),
+                        Center(child: Assets.images.logo.image(height: 80)),
                       ],
                     ),
                   ),

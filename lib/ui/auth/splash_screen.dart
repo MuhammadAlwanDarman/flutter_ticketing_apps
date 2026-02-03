@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_ticketing_apps/core/assets/assets.gen.dart';
 import 'package:flutter_ticketing_apps/core/extensions/build_context_ext.dart';
-import 'package:flutter_ticketing_apps/gen/assets.gen.dart';
-import 'package:flutter_ticketing_apps/gen/ui/auth/login_screen.dart';
+import 'package:flutter_ticketing_apps/ui/auth/login_screen.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});

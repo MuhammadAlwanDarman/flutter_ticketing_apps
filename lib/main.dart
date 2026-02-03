@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_ticketing_apps/core/constants/colors.dart';
-import 'package:flutter_ticketing_apps/gen/ui/auth/splash_screen.dart';
+import 'package:flutter_ticketing_apps/ui/auth/splash_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 void main() {
