@@ -5,6 +5,8 @@ import 'package:flutter_ticketing_apps/core/components/spaces.dart';
 import 'package:flutter_ticketing_apps/core/constants/colors.dart';
 import 'package:flutter_ticketing_apps/core/extensions/idr_currency.dart';
 import 'package:flutter_ticketing_apps/core/extensions/widgets/payment_method_button.dart';
+import 'package:flutter_ticketing_apps/ui/dialog/payment_qris_dialog.dart';
+import 'package:flutter_ticketing_apps/ui/dialog/payment_tunai_dialog.dart';
 import 'package:flutter_ticketing_apps/ui/home/model/product_model.dart';
 
 
@@ -14,10 +16,7 @@ class OrderDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-
     int paymentButtonIndex = 0;
-
 
     return Scaffold(
       appBar: AppBar(
@@ -97,7 +96,7 @@ class OrderDetailScreen extends StatelessWidget {
                         onPressed: () => setState(() => paymentButtonIndex = 0),
                       ),
                     ),
-                    SpaceWidth(20),
+                    SpaceWidth(12),
                     Expanded(
                       child: PaymentMethodButton(
                         iconPath: Assets.icons.payment.tunai.path,
@@ -106,7 +105,7 @@ class OrderDetailScreen extends StatelessWidget {
                         onPressed: () => setState(() => paymentButtonIndex = 1),
                       ),
                     ),
-                    SpaceWidth(20),
+                    SpaceWidth(12),
                     Expanded(
                       child: PaymentMethodButton(
                         iconPath: Assets.icons.payment.transfer.path,
@@ -114,7 +113,6 @@ class OrderDetailScreen extends StatelessWidget {
                         isActive: paymentButtonIndex == 2,
                         onPressed: () => setState(() => paymentButtonIndex = 2),
                       ),
-                   
                     ),
                   ],
                 ),
@@ -160,7 +158,22 @@ class OrderDetailScreen extends StatelessWidget {
                 Expanded(
                   flex: 1,
                   child: Button.filled(
-                    onPressed: () {},
+                    onPressed: () {
+                      if (paymentButtonIndex == 0) {
+                        showDialog(
+                          context: context,
+                          builder: (context) => PaymentQrisDialog(),
+                        );
+                      }
+                      if (paymentButtonIndex ==1) {
+                        showDialog(
+                          context: context,
+                          builder: (context) =>
+                          PaymentTunaiDialog(totalPrice: 2000000,),
+                        
+                        );
+                      }
+                    },
                     label: "Proccess",
                     borderRadius: 20,
                   ),
